@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cwhgli3kio0g1"]
+
+[ext_resource type="Script" uid="uid://bl05p5dsrnoj7" path="res://Scenes/dress_up_scene.gd" id="1_30jk5"]
+[ext_resource type="Texture2D" uid="uid://cvkadjn37ayo4" path="res://Assets/s-l1200.png" id="2_l3oh6"]
+[ext_resource type="PackedScene" uid="uid://csvf17jq12yr3" path="res://Clothing Objs/fedora.tscn" id="3_qjghs"]
+[ext_resource type="PackedScene" uid="uid://c1pp4rar4tiiq" path="res://Clothing Objs/blue_shoes.tscn" id="4_l3oh6"]
+[ext_resource type="PackedScene" uid="uid://dl2epq2mumfue" path="res://Clothing Objs/black_pants.tscn" id="5_qjghs"]
+[ext_resource type="PackedScene" uid="uid://b4xlb1a63o0qu" path="res://Clothing Objs/red_scarf.tscn" id="6_ee5tk"]
+[ext_resource type="PackedScene" uid="uid://dxgt7jlt8t0ht" path="res://Clothing Objs/yellow_cap.tscn" id="7_l4l85"]
+[ext_resource type="PackedScene" uid="uid://c4yxxmutg6q3" path="res://Clothing Objs/blue_beanie.tscn" id="8_qu48p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3oh6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qjghs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_30jk5"]
+
+[sub_resource type="Theme" id="Theme_l3oh6"]
+Button/styles/hover = SubResource("StyleBoxEmpty_l3oh6")
+Button/styles/normal = SubResource("StyleBoxEmpty_qjghs")
+Button/styles/pressed = SubResource("StyleBoxEmpty_30jk5")
+
+[sub_resource type="Theme" id="Theme_30jk5"]
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 5
+
+[node name="Main" type="Node2D" unique_id=119207675 node_paths=PackedStringArray("clothes")]
+script = ExtResource("1_30jk5")
+clothes = [NodePath("Fedora")]
+
+[node name="Mannequin" type="Sprite2D" parent="." unique_id=2080245287]
+position = Vector2(188.00002, 256)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_l3oh6")
+
+[node name="Fedora" parent="." unique_id=1643054016 instance=ExtResource("3_qjghs")]
+position = Vector2(496.00003, 59.000004)
+scale = Vector2(0.18, 0.18)
+startingPos = Vector2(496.00003, 59.000004)
+onBodyPos = Vector2(194.99997, 32.999992)
+
+[node name="Blue Shoes" parent="." unique_id=668627837 instance=ExtResource("4_l3oh6")]
+position = Vector2(496, 491)
+startingPos = Vector2(496, 491)
+onBodyPos = Vector2(191, 442)
+
+[node name="Black Pants" parent="." unique_id=779962218 instance=ExtResource("5_qjghs")]
+position = Vector2(492, 325.99997)
+scale = Vector2(0.08, 0.08)
+startingPos = Vector2(492, 325.99997)
+onBodyPos = Vector2(194, 330.99997)
+
+[node name="Red Scarf" parent="." unique_id=1579735368 instance=ExtResource("6_ee5tk")]
+position = Vector2(478.99997, 583)
+scale = Vector2(0.4, 0.4)
+startingPos = Vector2(478.99997, 583)
+onBodyPos = Vector2(192, 107.99999)
+
+[node name="Yellow Cap" parent="." unique_id=1652504313 instance=ExtResource("7_l4l85")]
+position = Vector2(564, 59)
+scale = Vector2(0.15, 0.15)
+startingPos = Vector2(564, 59)
+onBodyPos = Vector2(190, 45.000004)
+
+[node name="Blue Beanie" parent="." unique_id=2081697360 instance=ExtResource("8_qu48p")]
+position = Vector2(630, 51)
+scale = Vector2(0.2, 0.2)
+startingPos = Vector2(630, 51)
+onBodyPos = Vector2(193, 26.000004)
+
+[node name="Dress-up" type="Node" parent="." unique_id=2080305933]
+
+[node name="Dress-Up Buttons" type="VBoxContainer" parent="Dress-up" unique_id=1699367004]
+offset_top = 500.0
+offset_right = 377.0
+offset_bottom = 640.0
+
+[node name="MarginContainer2" type="MarginContainer" parent="Dress-up/Dress-Up Buttons" unique_id=313815013]
+layout_mode = 2
+
+[node name="Mood Label" type="Button" parent="Dress-up/Dress-Up Buttons/MarginContainer2" unique_id=1041973039]
+layout_mode = 2
+theme = SubResource("Theme_l3oh6")
+text = "Crowd Mood:
+Pink Out"
+
+[node name="MarginContainer" type="MarginContainer" parent="Dress-up/Dress-Up Buttons" unique_id=10481431]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="Button" type="Button" parent="Dress-up/Dress-Up Buttons/MarginContainer" unique_id=569313627]
+layout_mode = 2
+text = "
+To The Runway!
+ "
+
+[node name="Mood Explainer" type="Button" parent="Dress-up" unique_id=818283254]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -59.5
+offset_top = -38.5
+offset_right = -1092.5
+offset_bottom = -609.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_30jk5")
+text = "Pink Out:
+Pink items are 
+worth double!"
+
+[connection signal="clicked" from="Fedora" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Blue Shoes" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Black Pants" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Red Scarf" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Yellow Cap" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Blue Beanie" to="." method="clothing_item_clicked"]
+[connection signal="mouse_entered" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_label_mouse_entered"]
+[connection signal="mouse_exited" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_mood_label_mouse_exited"]
+[connection signal="pressed" from="Dress-up/Dress-Up Buttons/MarginContainer/Button" to="." method="start_runway"]

@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="faulty fashion"
+run/main_scene="uid://cwhgli3kio0g1"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Assets/icon.svg"
+
+[autoload]
+
+Global="*uid://cw33hibnfw6o"
 
 [display]
 

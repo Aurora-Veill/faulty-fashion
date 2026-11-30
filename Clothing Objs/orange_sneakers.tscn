@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bcdyr1h3yaw1h"]
+
+[ext_resource type="Script" uid="uid://iqcfu78un00g" path="res://Scripts/clothing_item_base.gd" id="1_0n7qc"]
+[ext_resource type="Texture2D" uid="uid://mgfoqob0wx3o" path="res://Assets/shoes-clip-art-loop-beauty-fashion-57b9af-1024.png" id="2_jski7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3oh6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qjghs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_30jk5"]
+
+[sub_resource type="Theme" id="Theme_l3oh6"]
+Button/styles/hover = SubResource("StyleBoxEmpty_l3oh6")
+Button/styles/normal = SubResource("StyleBoxEmpty_qjghs")
+Button/styles/pressed = SubResource("StyleBoxEmpty_30jk5")
+
+[sub_resource type="Theme" id="Theme_id123"]
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 5
+
+[node name="Orange Sneakers" type="Node2D" unique_id=668627837]
+script = ExtResource("1_0n7qc")
+clothingName = "Orange Sneakers"
+clothingType = "Shoes"
+pointVal = 10
+tags = Array[String](["Orange"])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=802532937]
+texture = ExtResource("2_jski7")
+
+[node name="Button" type="Button" parent="Sprite2D" unique_id=167951518]
+offset_left = -520.0
+offset_top = -295.0
+offset_right = 466.0
+offset_bottom = 297.0
+theme = SubResource("Theme_l3oh6")
+
+[node name="Explainer" type="Button" parent="." unique_id=1833334389]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = SubResource("Theme_id123")
+
+[connection signal="mouse_entered" from="Sprite2D/Button" to="." method="_on_explainer_focus_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Button" to="." method="_on_explainer_focus_exited"]
+[connection signal="pressed" from="Sprite2D/Button" to="." method="_on_button_pressed"]

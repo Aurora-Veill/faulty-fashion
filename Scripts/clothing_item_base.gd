@@ -12,10 +12,13 @@ var inFocus = false
 @onready var explainer = $Explainer
 signal clicked(clothing : clothingBase)
 
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	explainer.text = clothingName + ":\nType: " + clothingType + "\nPoints: " + str(pointVal) + "\nTags: " + str(tags)
-	explainer.scale = Vector2(1,1) / scale 
+	#explainer.scale = Vector2(1,1) / scale 
+	explainer.top_level = true
 	position = startingPos
 
 
@@ -24,7 +27,10 @@ func _process(delta: float) -> void:
 	if (!explainer):
 		return
 	explainer.visible = inFocus
-	explainer.global_position = get_viewport().get_mouse_position() + Vector2(0, 30)
+	if (get_viewport().get_mouse_position().y + explainer.size.y > 630):
+		explainer.global_position = get_viewport().get_mouse_position() - Vector2(0, explainer.size.y) 
+	else:
+		explainer.global_position = get_viewport().get_mouse_position() + Vector2(0, 30)
 
 
 

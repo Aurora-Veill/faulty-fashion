@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwhgli3kio0g1"]
 
 [ext_resource type="Script" uid="uid://bl05p5dsrnoj7" path="res://Scenes/dress_up_scene.gd" id="1_30jk5"]
+[ext_resource type="Texture2D" uid="uid://b3a2gg2lug3cs" path="res://Assets/Robot-clip-art-book-covers-feJCV3-clipart.png" id="2_07xje"]
 [ext_resource type="Texture2D" uid="uid://cvkadjn37ayo4" path="res://Assets/s-l1200.png" id="2_l3oh6"]
 [ext_resource type="PackedScene" uid="uid://csvf17jq12yr3" path="res://Clothing Objs/fedora.tscn" id="3_qjghs"]
 [ext_resource type="PackedScene" uid="uid://c1pp4rar4tiiq" path="res://Clothing Objs/blue_shoes.tscn" id="4_l3oh6"]
@@ -8,6 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://b4xlb1a63o0qu" path="res://Clothing Objs/red_scarf.tscn" id="6_ee5tk"]
 [ext_resource type="PackedScene" uid="uid://dxgt7jlt8t0ht" path="res://Clothing Objs/yellow_cap.tscn" id="7_l4l85"]
 [ext_resource type="PackedScene" uid="uid://c4yxxmutg6q3" path="res://Clothing Objs/blue_beanie.tscn" id="8_qu48p"]
+[ext_resource type="PackedScene" uid="uid://702v583sgi5r" path="res://Clothing Objs/blue_tuxedo.tscn" id="9_qu48p"]
+[ext_resource type="PackedScene" uid="uid://dfpmbcrul0aq3" path="res://Clothing Objs/blue_skirt.tscn" id="10_n21l6"]
+[ext_resource type="PackedScene" uid="uid://dsl6tgkqr46lq" path="res://Clothing Objs/glasses.tscn" id="11_7hv5j"]
+[ext_resource type="PackedScene" uid="uid://bm0mm5c6s0db" path="res://Clothing Objs/blue_shirt.tscn" id="12_oxtnv"]
+[ext_resource type="PackedScene" uid="uid://bcdyr1h3yaw1h" path="res://Clothing Objs/orange_sneakers.tscn" id="13_oxtnv"]
+[ext_resource type="Script" uid="uid://birw0wy15rfhn" path="res://Scenes/scoring.gd" id="15_7klqy"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3oh6"]
 
@@ -26,47 +33,80 @@ Label/constants/outline_size = 5
 
 [node name="Main" type="Node2D" unique_id=119207675 node_paths=PackedStringArray("clothes")]
 script = ExtResource("1_30jk5")
-clothes = [NodePath("Fedora")]
+clothes = [NodePath("Fedora"), NodePath("Blue Shoes"), NodePath("Black Pants"), NodePath("Red Scarf"), NodePath("Yellow Cap"), NodePath("Blue Beanie"), NodePath("Blue Tuxedo"), NodePath("Blue Skirt"), NodePath("Glasses"), NodePath("Blue Shirt"), NodePath("Orange Sneakers")]
+
+[node name="Scoring" type="Node" parent="." unique_id=942025000]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Scoring" unique_id=600181351]
+position = Vector2(869, 434.00003)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D" type="Sprite2D" parent="Scoring" unique_id=775313478]
+position = Vector2(982, 421)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Scoring" unique_id=266949091]
+position = Vector2(1099, 437)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Scoring" unique_id=1447437480]
+position = Vector2(819, 530.3)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Scoring" unique_id=226712663]
+position = Vector2(932, 517.3)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Scoring" unique_id=744501889]
+position = Vector2(1049, 533.3)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Scoring" unique_id=700568445]
+position = Vector2(522, 425.30002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Scoring" unique_id=694504973]
+position = Vector2(635, 412.3)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Scoring" unique_id=1930139617]
+position = Vector2(752, 428.3)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D10" type="Sprite2D" parent="Scoring" unique_id=1538183947]
+position = Vector2(472.00003, 521.6)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D11" type="Sprite2D" parent="Scoring" unique_id=936695697]
+position = Vector2(585, 508.59998)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Sprite2D12" type="Sprite2D" parent="Scoring" unique_id=964575090]
+position = Vector2(702, 524.6)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_07xje")
+
+[node name="Score Show Label" type="Label" parent="Scoring" unique_id=689102118]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Mannequin" type="Sprite2D" parent="." unique_id=2080245287]
 position = Vector2(188.00002, 256)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_l3oh6")
-
-[node name="Fedora" parent="." unique_id=1643054016 instance=ExtResource("3_qjghs")]
-position = Vector2(496.00003, 59.000004)
-scale = Vector2(0.18, 0.18)
-startingPos = Vector2(496.00003, 59.000004)
-onBodyPos = Vector2(194.99997, 32.999992)
-
-[node name="Blue Shoes" parent="." unique_id=668627837 instance=ExtResource("4_l3oh6")]
-position = Vector2(496, 491)
-startingPos = Vector2(496, 491)
-onBodyPos = Vector2(191, 442)
-
-[node name="Black Pants" parent="." unique_id=779962218 instance=ExtResource("5_qjghs")]
-position = Vector2(492, 325.99997)
-scale = Vector2(0.08, 0.08)
-startingPos = Vector2(492, 325.99997)
-onBodyPos = Vector2(194, 330.99997)
-
-[node name="Red Scarf" parent="." unique_id=1579735368 instance=ExtResource("6_ee5tk")]
-position = Vector2(478.99997, 583)
-scale = Vector2(0.4, 0.4)
-startingPos = Vector2(478.99997, 583)
-onBodyPos = Vector2(192, 107.99999)
-
-[node name="Yellow Cap" parent="." unique_id=1652504313 instance=ExtResource("7_l4l85")]
-position = Vector2(564, 59)
-scale = Vector2(0.15, 0.15)
-startingPos = Vector2(564, 59)
-onBodyPos = Vector2(190, 45.000004)
-
-[node name="Blue Beanie" parent="." unique_id=2081697360 instance=ExtResource("8_qu48p")]
-position = Vector2(630, 51)
-scale = Vector2(0.2, 0.2)
-startingPos = Vector2(630, 51)
-onBodyPos = Vector2(193, 26.000004)
 
 [node name="Dress-up" type="Node" parent="." unique_id=2080305933]
 
@@ -82,7 +122,7 @@ layout_mode = 2
 layout_mode = 2
 theme = SubResource("Theme_l3oh6")
 text = "Crowd Mood:
-Pink Out"
+Black Tie Event"
 
 [node name="MarginContainer" type="MarginContainer" parent="Dress-up/Dress-Up Buttons" unique_id=10481431]
 layout_mode = 2
@@ -108,16 +148,100 @@ offset_bottom = -609.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_30jk5")
-text = "Pink Out:
-Pink items are 
+text = "Black Tie Event:
+Formal clothes are 
 worth double!"
 
+[node name="Fedora" parent="." unique_id=1643054016 instance=ExtResource("3_qjghs")]
+position = Vector2(496, 54.000004)
+scale = Vector2(0.18, 0.18)
+startingPos = Vector2(496.00003, 59.000004)
+onBodyPos = Vector2(194.99997, 32.999992)
+
+[node name="Blue Shoes" parent="." unique_id=668627837 instance=ExtResource("4_l3oh6")]
+position = Vector2(496, 521)
+pointVal = 10
+startingPos = Vector2(496, 521)
+onBodyPos = Vector2(191, 442)
+
+[node name="Black Pants" parent="." unique_id=779962218 instance=ExtResource("5_qjghs")]
+position = Vector2(496, 362)
+scale = Vector2(0.08, 0.08)
+startingPos = Vector2(496, 362)
+onBodyPos = Vector2(194, 330.99997)
+
+[node name="Red Scarf" parent="." unique_id=1579735368 instance=ExtResource("6_ee5tk")]
+position = Vector2(495.99997, 606)
+scale = Vector2(0.4, 0.4)
+startingPos = Vector2(495.99997, 606)
+onBodyPos = Vector2(192, 107.99999)
+
+[node name="Yellow Cap" parent="." unique_id=1652504313 instance=ExtResource("7_l4l85")]
+position = Vector2(564, 54)
+scale = Vector2(0.15, 0.15)
+startingPos = Vector2(564, 59)
+onBodyPos = Vector2(190, 45.000004)
+
+[node name="Blue Beanie" parent="." unique_id=2081697360 instance=ExtResource("8_qu48p")]
+position = Vector2(630, 46)
+scale = Vector2(0.2, 0.2)
+startingPos = Vector2(630, 51)
+onBodyPos = Vector2(193, 26.000004)
+
+[node name="Blue Tuxedo" parent="." unique_id=582223807 instance=ExtResource("9_qu48p")]
+position = Vector2(496, 166)
+scale = Vector2(0.6, 0.6)
+startingPos = Vector2(496, 166)
+onBodyPos = Vector2(191, 172)
+
+[node name="Blue Skirt" parent="." unique_id=631335670 instance=ExtResource("10_n21l6")]
+position = Vector2(622, 364)
+scale = Vector2(0.25, 0.25)
+startingPos = Vector2(622, 364)
+onBodyPos = Vector2(194, 287)
+
+[node name="Glasses" parent="." unique_id=40165650 instance=ExtResource("11_7hv5j")]
+position = Vector2(569, 606)
+scale = Vector2(0.025, 0.025)
+startingPos = Vector2(569, 606)
+onBodyPos = Vector2(193, 51.999996)
+
+[node name="Blue Shirt" parent="." unique_id=1654649599 instance=ExtResource("12_oxtnv")]
+position = Vector2(650, 166)
+scale = Vector2(0.3, 0.3)
+startingPos = Vector2(650, 166)
+onBodyPos = Vector2(190, 168)
+
+[node name="Orange Sneakers" parent="." unique_id=1259747712 instance=ExtResource("13_oxtnv")]
+position = Vector2(606, 521)
+scale = Vector2(0.11, 0.11)
+startingPos = Vector2(606, 521)
+onBodyPos = Vector2(184, 440)
+
+[node name="Timer" type="Timer" parent="." unique_id=466126392]
+one_shot = true
+
+[node name="Label" type="Label" parent="." unique_id=1748919291]
+offset_left = 11.0
+offset_top = 12.0
+offset_right = 174.0
+offset_bottom = 66.0
+text = "Points Needed: 0/50
+$0"
+script = ExtResource("15_7klqy")
+
+[connection signal="mouse_entered" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_label_mouse_entered"]
+[connection signal="mouse_exited" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_mood_label_mouse_exited"]
+[connection signal="pressed" from="Dress-up/Dress-Up Buttons/MarginContainer/Button" to="." method="start_runway"]
 [connection signal="clicked" from="Fedora" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Blue Shoes" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Black Pants" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Red Scarf" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Yellow Cap" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Blue Beanie" to="." method="clothing_item_clicked"]
-[connection signal="mouse_entered" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_label_mouse_entered"]
-[connection signal="mouse_exited" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_mood_label_mouse_exited"]
-[connection signal="pressed" from="Dress-up/Dress-Up Buttons/MarginContainer/Button" to="." method="start_runway"]
+[connection signal="clicked" from="Blue Tuxedo" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Blue Skirt" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Glasses" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Blue Shirt" to="." method="clothing_item_clicked"]
+[connection signal="clicked" from="Orange Sneakers" to="." method="clothing_item_clicked"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

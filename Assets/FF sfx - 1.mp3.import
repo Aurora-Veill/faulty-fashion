@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://be4rdx8x18gp6"
+path="res://.godot/imported/FF sfx - 1.mp3-aac06ae460dafd959d67d83c9eb847b0.mp3str"
+
+[deps]
+
+source_file="res://Assets/FF sfx - 1.mp3"
+dest_files=["res://.godot/imported/FF sfx - 1.mp3-aac06ae460dafd959d67d83c9eb847b0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

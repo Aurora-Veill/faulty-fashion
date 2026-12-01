@@ -15,6 +15,15 @@
 [ext_resource type="PackedScene" uid="uid://bm0mm5c6s0db" path="res://Clothing Objs/blue_shirt.tscn" id="12_oxtnv"]
 [ext_resource type="PackedScene" uid="uid://bcdyr1h3yaw1h" path="res://Clothing Objs/orange_sneakers.tscn" id="13_oxtnv"]
 [ext_resource type="Script" uid="uid://birw0wy15rfhn" path="res://Scenes/scoring.gd" id="15_7klqy"]
+[ext_resource type="AudioStream" uid="uid://b0pcniygl1rfs" path="res://Assets/FF sfx - 2.mp3" id="16_0lv25"]
+[ext_resource type="Texture2D" uid="uid://dbyuq7rfcq5rr" path="res://Assets/Top_Hat_Clipart.png" id="17_wcc6r"]
+[ext_resource type="Texture2D" uid="uid://bwu0vdgrlqgnm" path="res://Assets/tank-top-orange-tank-top-transparent.png" id="18_i35jb"]
+[ext_resource type="Script" uid="uid://bwc3rkkc0wr0w" path="res://Scenes/button.gd" id="18_q27gn"]
+[ext_resource type="Texture2D" uid="uid://dliwfi1sa2x6i" path="res://Assets/sweatpants.png" id="19_q27gn"]
+[ext_resource type="Texture2D" uid="uid://dlmq44mvircll" path="res://Assets/vecteezy_boxing-shoes-clipart-design-illustration_9385308.png" id="20_m0v02"]
+[ext_resource type="Texture2D" uid="uid://b3nvd12sckgt5" path="res://Assets/White_Handbag_PNG_Clip_Art-1314.png" id="21_on2ov"]
+[ext_resource type="AudioStream" uid="uid://ne28bbhylt5" path="res://Assets/ksjsbwuil-cash-register-1-513922.mp3" id="23_q27gn"]
+[ext_resource type="AudioStream" uid="uid://16tm8muk6npp" path="res://Assets/fabric.mov.mp3" id="24_m0v02"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3oh6"]
 
@@ -38,61 +47,73 @@ clothes = [NodePath("Fedora"), NodePath("Blue Shoes"), NodePath("Black Pants"), 
 [node name="Scoring" type="Node" parent="." unique_id=942025000]
 
 [node name="Sprite2D2" type="Sprite2D" parent="Scoring" unique_id=600181351]
+visible = false
 position = Vector2(869, 434.00003)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D" type="Sprite2D" parent="Scoring" unique_id=775313478]
+visible = false
 position = Vector2(982, 421)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D3" type="Sprite2D" parent="Scoring" unique_id=266949091]
+visible = false
 position = Vector2(1099, 437)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D4" type="Sprite2D" parent="Scoring" unique_id=1447437480]
+visible = false
 position = Vector2(819, 530.3)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D5" type="Sprite2D" parent="Scoring" unique_id=226712663]
+visible = false
 position = Vector2(932, 517.3)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D6" type="Sprite2D" parent="Scoring" unique_id=744501889]
+visible = false
 position = Vector2(1049, 533.3)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D7" type="Sprite2D" parent="Scoring" unique_id=700568445]
+visible = false
 position = Vector2(522, 425.30002)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D8" type="Sprite2D" parent="Scoring" unique_id=694504973]
+visible = false
 position = Vector2(635, 412.3)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D9" type="Sprite2D" parent="Scoring" unique_id=1930139617]
+visible = false
 position = Vector2(752, 428.3)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D10" type="Sprite2D" parent="Scoring" unique_id=1538183947]
+visible = false
 position = Vector2(472.00003, 521.6)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D11" type="Sprite2D" parent="Scoring" unique_id=936695697]
+visible = false
 position = Vector2(585, 508.59998)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
 
 [node name="Sprite2D12" type="Sprite2D" parent="Scoring" unique_id=964575090]
+visible = false
 position = Vector2(702, 524.6)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_07xje")
@@ -130,10 +151,22 @@ theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 
+[node name="Cashout Button" type="Button" parent="Dress-up/Dress-Up Buttons/MarginContainer" unique_id=1330191095]
+visible = false
+layout_mode = 2
+text = "Cash Out"
+
 [node name="Button" type="Button" parent="Dress-up/Dress-Up Buttons/MarginContainer" unique_id=569313627]
 layout_mode = 2
 text = "
 To The Runway!
+ "
+
+[node name="Button2" type="Button" parent="Dress-up/Dress-Up Buttons/MarginContainer" unique_id=945265320]
+visible = false
+layout_mode = 2
+text = "
+Back To The Stage!
  "
 
 [node name="Mood Explainer" type="Button" parent="Dress-up" unique_id=818283254]
@@ -160,7 +193,6 @@ onBodyPos = Vector2(194.99997, 32.999992)
 
 [node name="Blue Shoes" parent="." unique_id=668627837 instance=ExtResource("4_l3oh6")]
 position = Vector2(496, 521)
-pointVal = 10
 startingPos = Vector2(496, 521)
 onBodyPos = Vector2(191, 442)
 
@@ -230,9 +262,208 @@ text = "Points Needed: 0/50
 $0"
 script = ExtResource("15_7klqy")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=970650390]
+stream = ExtResource("16_0lv25")
+
+[node name="Shop" type="Node" parent="." unique_id=1763422445]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Shop" unique_id=2015872674]
+visible = false
+offset_left = 440.0
+offset_top = 60.0
+offset_right = 875.0
+offset_bottom = 499.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Shop/VBoxContainer" unique_id=1907415621]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer" unique_id=1387146026]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1862035458]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "$4"
+icon = ExtResource("17_wcc6r")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("18_q27gn")
+cost = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer" unique_id=1400214989]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=1327919636]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Synergy 
+Bonus
+ 
+$6"
+autowrap_trim_flags = 0
+expand_icon = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer" unique_id=384763761]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer/MarginContainer3" unique_id=630945422]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Moody
+
+
+$10"
+autowrap_trim_flags = 0
+expand_icon = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Shop/VBoxContainer" unique_id=444987973]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer2" unique_id=1627988815]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=1549685240]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "$3"
+icon = ExtResource("18_i35jb")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("18_q27gn")
+cost = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer2" unique_id=161077876]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=2124565401]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = " $6"
+icon = ExtResource("19_q27gn")
+autowrap_trim_flags = 0
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer2" unique_id=526905199]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer2/MarginContainer3" unique_id=66593805]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Bigger
+Wardrobe
+
+$7"
+autowrap_trim_flags = 0
+expand_icon = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Shop/VBoxContainer" unique_id=62722726]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer3" unique_id=427119804]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer3/MarginContainer" unique_id=384246488]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "$4"
+icon = ExtResource("20_m0v02")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer3" unique_id=1134235060]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer3/MarginContainer2" unique_id=1790106466]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "$9"
+icon = ExtResource("21_on2ov")
+autowrap_trim_flags = 0
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer/HBoxContainer3" unique_id=161315908]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/HBoxContainer3/MarginContainer3" unique_id=443796467]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "More
+Accessories
+
+$5"
+autowrap_trim_flags = 0
+expand_icon = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="Shop/VBoxContainer" unique_id=436784312]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Button" type="Button" parent="Shop/VBoxContainer/MarginContainer3" unique_id=1765581442]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Reroll
+
+$5"
+autowrap_trim_flags = 0
+expand_icon = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1825048270]
+stream = ExtResource("23_q27gn")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=601246992]
+stream = ExtResource("24_m0v02")
+
 [connection signal="mouse_entered" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_label_mouse_entered"]
 [connection signal="mouse_exited" from="Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label" to="." method="_on_mood_label_mouse_exited"]
+[connection signal="pressed" from="Dress-up/Dress-Up Buttons/MarginContainer/Cashout Button" to="." method="_on_cashout_button_pressed"]
 [connection signal="pressed" from="Dress-up/Dress-Up Buttons/MarginContainer/Button" to="." method="start_runway"]
+[connection signal="pressed" from="Dress-up/Dress-Up Buttons/MarginContainer/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="clicked" from="Fedora" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Blue Shoes" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Black Pants" to="." method="clothing_item_clicked"]
@@ -245,3 +476,5 @@ script = ExtResource("15_7klqy")
 [connection signal="clicked" from="Blue Shirt" to="." method="clothing_item_clicked"]
 [connection signal="clicked" from="Orange Sneakers" to="." method="clothing_item_clicked"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Shop/VBoxContainer/HBoxContainer/MarginContainer/Button" to="Shop/VBoxContainer/HBoxContainer/MarginContainer/Button" method="_on_pressed"]
+[connection signal="pressed" from="Shop/VBoxContainer/HBoxContainer2/MarginContainer/Button" to="Shop/VBoxContainer/HBoxContainer2/MarginContainer/Button" method="_on_pressed"]

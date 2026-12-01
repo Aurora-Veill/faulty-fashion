@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dtcfd8g756syl"]
+
+[ext_resource type="Script" uid="uid://iqcfu78un00g" path="res://Scripts/clothing_item_base.gd" id="1_c0u5c"]
+[ext_resource type="Texture2D" uid="uid://bwu0vdgrlqgnm" path="res://Assets/tank-top-orange-tank-top-transparent.png" id="2_c0u5c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3oh6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qjghs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_30jk5"]
+
+[sub_resource type="Theme" id="Theme_l3oh6"]
+Button/styles/hover = SubResource("StyleBoxEmpty_l3oh6")
+Button/styles/normal = SubResource("StyleBoxEmpty_qjghs")
+Button/styles/pressed = SubResource("StyleBoxEmpty_30jk5")
+
+[sub_resource type="Theme" id="Theme_id123"]
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 5
+
+[node name="Orange Tank Top" type="Node2D" unique_id=668627837]
+scale = Vector2(0.18, 0.18)
+script = ExtResource("1_c0u5c")
+clothingName = "Orange Tanktop"
+clothingType = "Top"
+pointVal = 10
+tags = Array[String](["Orange", "Summer"])
+startingPos = Vector2(794.00006, 167)
+onBodyPos = Vector2(192.00002, 169)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=802532937]
+texture = ExtResource("2_c0u5c")
+
+[node name="Button" type="Button" parent="Sprite2D" unique_id=167951518]
+offset_left = -299.99988
+offset_top = -455.5553
+offset_right = 283.3335
+offset_bottom = 438.88916
+theme = SubResource("Theme_l3oh6")
+
+[node name="Explainer" type="Button" parent="." unique_id=1833334389]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = SubResource("Theme_id123")
+
+[connection signal="mouse_entered" from="Sprite2D/Button" to="." method="_on_explainer_focus_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Button" to="." method="_on_explainer_focus_exited"]
+[connection signal="pressed" from="Sprite2D/Button" to="." method="_on_button_pressed"]

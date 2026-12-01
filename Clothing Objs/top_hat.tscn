@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bmfjgl1ymscmb"]
+
+[ext_resource type="Script" uid="uid://iqcfu78un00g" path="res://Scripts/clothing_item_base.gd" id="1_bjcib"]
+[ext_resource type="Texture2D" uid="uid://dbyuq7rfcq5rr" path="res://Assets/Top_Hat_Clipart.png" id="2_simxl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3oh6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qjghs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_30jk5"]
+
+[sub_resource type="Theme" id="Theme_l3oh6"]
+Button/styles/hover = SubResource("StyleBoxEmpty_l3oh6")
+Button/styles/normal = SubResource("StyleBoxEmpty_qjghs")
+Button/styles/pressed = SubResource("StyleBoxEmpty_30jk5")
+
+[sub_resource type="Theme" id="Theme_id123"]
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 5
+
+[node name="Top Hat" type="Node2D" unique_id=668627837]
+scale = Vector2(0.02, 0.02)
+script = ExtResource("1_bjcib")
+clothingName = "Top Hat"
+clothingType = "Hat"
+pointVal = 20
+tags = Array[String](["Black", "Formal"])
+startingPos = Vector2(710, 46)
+onBodyPos = Vector2(194, 19)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=802532937]
+texture = ExtResource("2_simxl")
+
+[node name="Button" type="Button" parent="Sprite2D" unique_id=167951518]
+offset_left = -1819.0
+offset_top = -1509.0
+offset_right = 1783.0
+offset_bottom = 1581.0
+theme = SubResource("Theme_l3oh6")
+
+[node name="Explainer" type="Button" parent="." unique_id=1833334389]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = SubResource("Theme_id123")
+
+[connection signal="mouse_entered" from="Sprite2D/Button" to="." method="_on_explainer_focus_entered"]
+[connection signal="mouse_exited" from="Sprite2D/Button" to="." method="_on_explainer_focus_exited"]
+[connection signal="pressed" from="Sprite2D/Button" to="." method="_on_button_pressed"]

@@ -17,9 +17,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	counterA += 1
-	if counterA > 5:
+	if counterA > counterB:
 		counterA = 0
-	if counterA != 5:
+	if counterA != counterB:
 		return
 	counterA = 0
 	if cur < countUpGoal:
@@ -35,6 +35,8 @@ func _process(delta: float) -> void:
 
 func countUp(toNum : int):
 	countUpGoal = cur + toNum
+	counterB = 60/(countUpGoal - cur)
 	
 func countUpMoney(toNum : int):
 	moneyUpGoal = money + toNum
+	counterB = 6

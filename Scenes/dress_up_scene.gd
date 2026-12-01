@@ -7,6 +7,8 @@ var scene = 0
 @onready var timer : Timer = $Timer
 @export var clothes : Array[clothingBase]
 var scoreTime = 0
+var top = preload("res://Clothing Objs/top_hat.tscn")
+var ttop = preload("res://Clothing Objs/orange_tank_top.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -24,6 +26,7 @@ func clothing_item_clicked(clothing : clothingBase):
 #	returns if outside of the dressing up scene
 	if (!scene == 0):
 		return
+	$AudioStreamPlayer3.play()
 	if (clothing.onBody):
 		clothing.position = clothing.startingPos
 		clothing.onBody = false
@@ -38,8 +41,8 @@ func clothing_item_clicked(clothing : clothingBase):
 	
 func start_runway():
 	scene = 1
-	for i in $"Dress-up".get_children():
-		i.visible = false
+	$"Dress-up/Dress-Up Buttons/MarginContainer2".visible = false
+	$"Dress-up/Dress-Up Buttons/MarginContainer/Button".visible = false
 	for i in clothes:
 		i.visible = i.onBody
 	for i in $Scoring.get_children():
@@ -56,11 +59,55 @@ func _on_mood_label_mouse_exited() -> void:
 
 
 func _on_timer_timeout() -> void:
+	$"Scoring/Score Show Label".add_theme_font_size_override("font_size", 16)
 	for i in clothingOn:
+		$AudioStreamPlayer.pitch_scale = 1 + ((scoreTime) * 0.125)
+		$AudioStreamPlayer.play()
 		$"Scoring/Score Show Label".position = clothingOn[i].onBodyPos + Vector2(100, 0)
 		var scoreTemp = clothingOn[i].pointVal
-		if "formal" in clothingOn[i].tags:
+		if "Formal" in clothingOn[i].tags:
 			scoreTemp *= 2
 		$"Scoring/Score Show Label".text = clothingOn[i].name + ": +" + str(scoreTemp)
 		$Label.countUp(scoreTemp)
 		await $Label.doneCounting
+		scoreTime += 1
+	$"Scoring/Score Show Label".add_theme_font_size_override("font_size", 32)
+	$"Scoring/Score Show Label".horizontal_alignment = HorizontalAlignment.HORIZONTAL_ALIGNMENT_CENTER
+	var text = "You Win!\nRound Win Money: $5\nOverflow Money (1 per 10 extra points): $" + str(floor($Label.cur - $Label.visGoal) / 10)
+	$"Scoring/Score Show Label".text = text
+	$"Scoring/Score Show Label".position = Vector2(1152/2 - $"Scoring/Score Show Label".size.x, 85)
+	$AudioStreamPlayer.pitch_scale = 2
+	$AudioStreamPlayer.play()
+	$"Dress-up/Dress-Up Buttons/MarginContainer/Cashout Button".visible = true
+
+
+func _on_cashout_button_pressed() -> void:
+	$AudioStreamPlayer2.play()
+	$Label.countUpMoney(5 + floor($Label.cur - $Label.visGoal) / 10)
+	$"Dress-up/Dress-Up Buttons/MarginContainer/Cashout Button".visible = false
+	await $Label.doneMoney
+	for i in clothes:
+		i.visible = false
+	for i in $Scoring.get_children():
+		i.visible = false
+	$"Dress-up/Dress-Up Buttons/MarginContainer/Button2".visible = true
+	$Shop/VBoxContainer.visible = true
+	
+
+
+func _on_button_2_pressed() -> void:
+	$"Dress-up/Dress-Up Buttons/MarginContainer/Button2".visible = false
+	$Shop/VBoxContainer.visible = false
+	$"Dress-up/Dress-Up Buttons/MarginContainer/Button".visible = true
+	$"Dress-up/Dress-Up Buttons/MarginContainer2/Mood Label".text = "Crowd Mood:\nHot Girl Summer"
+	$"Dress-up/Mood Explainer".text = "Hot Girl Summer:\nA full summer\noutfit is worth\n10x points!"
+	$"Dress-up/Dress-Up Buttons/MarginContainer2".visible = true
+	var topHat : clothingBase = top.instantiate()
+	$".".add_child(topHat)
+	var tank : clothingBase = ttop.instantiate()
+	$".".add_child(tank)
+	for i in clothes:
+		i.onBody = false
+		i.position = i.startingPos
+		i.visible = true
+	scene = 0
